@@ -36,7 +36,7 @@ select
     {%for keyword in extension_keywords-%}
     array_contains(
         job_extensions,
-        "{{keyword}}") as has_{{keyword|lower|replace(' ','_')}}
+        "{{keyword}}") as has_{{slugify(keyword)}}
     {{-',' if not loop.last}}
     {%endfor%}
 from parsed
