@@ -39,7 +39,7 @@ select
     -- upper bound: the same parse on the LAST segment, so a single value is its own range
     {{parse_salary('max')}} AS salary_max,
     --average:
-    ( {{parse_salary('min')}} + {{parse_salary(max)}} )/2 AS salary_avg,
+    ( {{parse_salary('min')}} + {{parse_salary('max')}} )/2 AS salary_avg,
     -- pay period, read off the end of the text: 'a year', 'an hour'
     NULLIF(REGEXP_EXTRACT(job_salary, 'an? (year|hour|month|day|week)$', 1), '') AS salary_period,
     -- currency marker; a salaried row with no marker is stamped USD on purpose
