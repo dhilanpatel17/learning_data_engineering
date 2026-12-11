@@ -9,7 +9,10 @@
 with source as (
     select *
     from {{ source('jobs', 'raw_job_postings') }}
-    where error is not true
+    where 1=1
+        and error is not true
+        and job_id is not null
+
 ),
 parsed as (
     select
