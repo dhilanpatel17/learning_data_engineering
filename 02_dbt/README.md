@@ -1,7 +1,7 @@
 # Automated Job Postings Pipeline (v1): dbt + DuckDB
 
-[![dbt build & publish](https://github.com/dhilanpatel17/SQL_Data_Engineering_Projects/actions/workflows/dbt_build.yml/badge.svg)](https://github.com/dhilanpatel17/SQL_Data_Engineering_Projects/actions/workflows/dbt_build.yml)
-[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/)
+[![dbt build & publish](https://github.com/dhilanpatel17/learning_data_engineering/actions/workflows/dbt_build.yml/badge.svg)](https://github.com/dhilanpatel17/learning_data_engineering/actions/workflows/dbt_build.yml)
+[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://dhilanpatel17.github.io/learning_data_engineering/)
 
 ![dbt pipeline diagram](img/pipeline.png)
 
@@ -17,8 +17,8 @@ A public dbt + DuckDB pipeline over about 692k real job postings. GitHub Actions
 | --- | --- | --- |
 | dbt pipeline | sources → cleaned model → insight marts | [`analytics/models/`](analytics/models/) |
 | Data tests | `not_null` on `job_postings.job_title`; `unique` / `not_null` on the `monthly_summary` grain | [`schema.yml`](analytics/models/schema.yml) |
-| Hosted dbt docs | lineage, descriptions, column tests | [Live docs site](https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/) |
-| Public CI | build, test and publish on every push | [Actions workflow](https://github.com/dhilanpatel17/SQL_Data_Engineering_Projects/actions/workflows/dbt_build.yml) |
+| Hosted dbt docs | lineage, descriptions, column tests | [Live docs site](https://dhilanpatel17.github.io/learning_data_engineering/) |
+| Public CI | build, test and publish on every push | [Actions workflow](https://github.com/dhilanpatel17/learning_data_engineering/actions/workflows/dbt_build.yml) |
 | Environments | local `dev` vs CI `prod` targets | [`ci/profiles.yml`](ci/profiles.yml) |
 | Published warehouse | one `ATTACH`, queryable by anyone | [Query it](#query-the-published-warehouse) |
 
@@ -67,7 +67,7 @@ You don't need to clone anything. [Install DuckDB](https://duckdb.org/docs/insta
 INSTALL httpfs;
 LOAD httpfs;
 
-ATTACH 'https://github.com/dhilanpatel17/SQL_Data_Engineering_Projects/releases/download/warehouse/prod.duckdb' AS jobs;
+ATTACH 'https://github.com/dhilanpatel17/learning_data_engineering/releases/download/warehouse/prod.duckdb' AS jobs;
 USE jobs;
 SHOW TABLES;
 
@@ -79,15 +79,15 @@ SELECT * FROM monthly_summary;
 
 The docs site is generated with `dbt docs generate` and served by GitHub Pages from the `docs/` folder at the repo root:
 
-**[dhilanpatel17.github.io/SQL_Data_Engineering_Projects](https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/)**
+**[dhilanpatel17.github.io/learning_data_engineering](https://dhilanpatel17.github.io/learning_data_engineering/)**
 
 The site shows the full lineage graph (sources → models → marts), the model and column descriptions from the YAML, and which columns carry tests.
 
 ## Run it yourself
 
 ```bash
-git clone https://github.com/dhilanpatel17/SQL_Data_Engineering_Projects.git
-cd SQL_Data_Engineering_Projects/02_dbt
+git clone https://github.com/dhilanpatel17/learning_data_engineering.git
+cd learning_data_engineering/02_dbt
 uv sync
 uv run python scripts/download_data.py
 cd analytics && uv run dbt build --profiles-dir ../ci
@@ -105,7 +105,7 @@ uv run dbt docs serve --profiles-dir ../ci
 ## Project layout
 
 ```text
-SQL_Data_Engineering_Projects/
+learning_data_engineering/
 ├── .github/workflows/dbt_build.yml   # CI: build, test, publish
 ├── docs/                             # dbt docs site (GitHub Pages)
 └── 02_dbt/

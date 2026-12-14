@@ -1,6 +1,6 @@
 # Production Job Postings Pipeline (v2) - dbt + Databricks
 
-[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/03_databricks/)
+[![dbt Docs](https://img.shields.io/badge/dbt_docs-live-blue)](https://dhilanpatel17.github.io/learning_data_engineering/03_databricks/)
 ![Databricks](https://img.shields.io/badge/warehouse-Databricks-FF3621)
 
 ![elt_diagram](imgs/elt_diagram.png)
@@ -78,7 +78,7 @@ The marts keep each job's **latest** scrape — the snapshot table keeps **every
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-**→ [https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/03_databricks/](https://dhilanpatel17.github.io/SQL_Data_Engineering_Projects/03_databricks/)**
+**→ [https://dhilanpatel17.github.io/learning_data_engineering/03_databricks/](https://dhilanpatel17.github.io/learning_data_engineering/03_databricks/)**
 
 The site shows:
 
