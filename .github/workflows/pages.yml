@@ -1,0 +1,63 @@
+name: Deploy docs to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "02_dbt/docs/**"
+      - "03_databricks/docs/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r 02_dbt/docs _site/02_dbt
+          cp -r 03_databricks/docs _site/03_databricks
+          touch _site/.nojekyll
+          cat > _site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Data Engineering Projects: docs</title>
+            <style>
+              body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem; line-height: 1.5; }
+              a { color: #0b5fff; }
+            </style>
+          </head>
+          <body>
+            <h1>Data Engineering Projects</h1>
+            <ul>
+              <li><a href="./02_dbt/">02 dbt: project docs</a></li>
+              <li><a href="./03_databricks/">03 Databricks: project docs</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
