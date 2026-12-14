@@ -7,3 +7,13 @@ build/
 dist/
 wheels/
 *.egg-info
+
+# learning workspace (local only, never pushed)
+/MISSION.md
+/NOTES.md
+/RESOURCES.md
+/GLOSSARY.md
+/assets/
+/learning-records/
+/lessons/
+/reference/
