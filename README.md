@@ -8,8 +8,8 @@ This repo holds the projects I built through Luke Barousse's data engineering an
 | --- | --- | --- |
 | [1. Exploratory analysis](01_data_pipeline_fundamental/1_EDA/) | Queried a star schema to find which skills data engineer roles ask for most, which pay best, and which give the best balance of the two | SQL, DuckDB |
 | [2. Warehouse and marts](01_data_pipeline_fundamental/2_data_warehousing/) | Loaded raw CSVs from Google Cloud Storage into a star schema warehouse, then built flat, skills, priority and company marts, with one script that rebuilds everything | SQL, DuckDB, GCS |
-| [3. dbt pipeline, v1](02_dbt/) | Rebuilt the pipeline in dbt with sources, staging and marts, added tests, and set up GitHub Actions to rebuild it on every push and publish the docs and warehouse | dbt, DuckDB, GitHub Actions |
-| [4. dbt pipeline, v2](03_databricks/) | Moved the pipeline to Databricks with medallion layers, a star schema, SCD2 salary history, an incremental fact table and a nightly scheduled job | dbt, Databricks, Unity Catalog |
+| [3. dbt + duckDB local pipeline, v1](02_dbt/) | Rebuilt the pipeline in dbt with sources, staging and marts, added tests, and set up GitHub Actions to rebuild it on every push and publish the docs and warehouse | dbt, DuckDB, GitHub Actions |
+| [4. dbt + databricks cloud pipeline, v2](03_databricks/) | Moved the pipeline to Databricks with medallion layers, a star schema, SCD2 salary history, an incremental fact table and a nightly scheduled job | dbt, Databricks, Unity Catalog |
 
 The [`1.5_batch_processing`](01_data_pipeline_fundamental/1.5_batch_processing/) folder has my lesson exercises on DDL, DML and `MERGE`.
 
