@@ -1,6 +1,6 @@
 # Learning Data Engineering
 
-I was taught data engineering through two of Luke Barousse's courses, his Data Engineering course and his dbt for Data Analytics & Engineering course, and this repo holds the projects I built along the way. I'm moving from analyst roles into data engineering. Each project uses the same dataset of real data job postings and takes it a step further than the last: SQL queries first, then a hand-built warehouse, then dbt on DuckDB, then dbt on Databricks.
+This repo holds the projects I built through Luke Barousse's data engineering and dbt courses. Each project uses the same dataset of real data job postings and takes it a step further than the last: SQL queries first, then a hand-built warehouse, then dbt on DuckDB, then dbt on Databricks.
 
 ## What I built
 
